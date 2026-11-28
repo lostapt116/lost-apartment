@@ -41,7 +41,7 @@
             <div class="navbar">
                 <a class="nav-button home active" href="index.html">首頁</a>
                 <a class="nav-button about-lost" href="index.html#about-lost">關於迷惘</a>
-                <a class="nav-button reservation" href="index.html#reservation-section">我要入住</a>
+                <a class="nav-button reservation" href="index.html#reservation-section">展覽回顧</a>
                 <a class="nav-button donate" href="donate.html">我要募資</a>
                 <a class="nav-button faq" href="faq.html">體驗常見問題</a>
                 <a class="nav-button about-us" href="about-us.html">關於我們</a>
@@ -63,7 +63,7 @@
                         <a href="index.html#about-lost">關於迷惘</a>
                     </div>
                     <div class="mob-nav-button">
-                        <a href="index.html#reservation-section">我要入住</a>
+                        <a href="index.html#reservation-section">展覽回顧</a>
                     </div>
                     <div class="mob-nav-button">
                         <a href="donate.html">我要募資</a>
@@ -251,7 +251,188 @@
         </div>
 
         <div class="reservation-section" id="reservation-section">
-            <div class="reservation-card locked" id="reservation">
+            <!-- ===== 展覽回顧：正式體驗結束後，取代原本的報名表單 ===== -->
+            <div class="recap">
+                <div class="recap-thanks">
+                    <h1>若失公寓正式體驗圓滿落幕！</h1>
+                    <p>謝謝每一位入住的租客，陪我們一起面對迷惘。</p>
+                </div>
+
+                <div class="recap-showcase">
+                    <!-- 左邊：展場平面圖。電腦版會黏在畫面上，右邊捲到哪個互動，這裡就亮起哪個房間和圓點 -->
+                    <div class="recap-map">
+                        <div class="recap-map-inner" data-active-room="1">
+                            <!-- 平面圖：照展場的空間規劃圖畫的。每一塊用 --x --y（左上角的位置）和 --w --h（寬高）定位，單位都是整張圖的百分比
+                                 左邊兩間：逸安（上）、宇廷（下）；中間是客廳；再過去兩間：沐微（上）、思予（下），中間有走道通往右邊的自我空間 -->
+                            <div class="recap-room-box" data-room="1" style="--x: 0; --y: 0; --w: 23.7; --h: 49;"><span>林逸安</span></div>
+                            <div class="recap-room-box" data-room="4" style="--x: 0; --y: 49; --w: 23.7; --h: 51;"><span>陳宇廷</span></div>
+                            <div class="recap-area recap-area-living" style="--x: 23.7; --y: 0; --w: 13.1; --h: 100;"><span>客廳</span></div>
+                            <div class="recap-room-box" data-room="2" style="--x: 36.8; --y: 0; --w: 24.5; --h: 42.8;"><span>許沐微</span></div>
+                            <div class="recap-area recap-area-hall" style="--x: 36.8; --y: 42.8; --w: 24.5; --h: 12.8;"><span aria-hidden="true">→</span></div>
+                            <div class="recap-room-box" data-room="3" style="--x: 36.8; --y: 55.6; --w: 24.5; --h: 44.4;"><span>王思予</span></div>
+                            <!-- 自我空間是 L 形（左下角那塊不是展區），用 SVG 畫出 L 形的框線 -->
+                            <div class="recap-area recap-area-self" data-room="5" style="--x: 61.3; --y: 0; --w: 38.7; --h: 100;">
+                                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 51.2,100 51.2,55.6 0,55.6"/></svg>
+                                <span>自我空間</span>
+                            </div>
+
+                            <!-- 入口、出口的位置 -->
+                            <span class="recap-door" style="left: 26%;">↑ 入口</span>
+                            <span class="recap-door" style="left: 94.6%;">出口 ↓</span>
+
+                            <!-- 每個互動在平面圖上的位置：left 是由左往右的百分比，top 是由上往下的百分比 -->
+                            <button class="recap-dot" type="button" data-index="0" data-room="1" style="left: 17.7%; top: 40%;" aria-label="第 1 個互動：＃迷人眼的科幻世界">1</button>
+                            <button class="recap-dot" type="button" data-index="1" data-room="1" style="left: 10.5%; top: 17%;" aria-label="第 2 個互動：＃窺探部落格的小天地">2</button>
+                            <button class="recap-dot" type="button" data-index="2" data-room="1" style="left: 19%; top: 17%;" aria-label="第 3 個互動：＃Don't Panic！真相藏在初心中">3</button>
+                            <button class="recap-dot" type="button" data-index="3" data-room="2" style="left: 49%; top: 15%;" aria-label="第 4 個互動：＃牆上的回憶">4</button>
+                            <button class="recap-dot" type="button" data-index="4" data-room="2" style="left: 57%; top: 15%;" aria-label="第 5 個互動：＃夜晚的社群焦慮">5</button>
+                            <button class="recap-dot" type="button" data-index="5" data-room="2" style="left: 55%; top: 26%;" aria-label="第 6 個互動：＃那個在心底的原因，還記得嗎？">6</button>
+                            <button class="recap-dot" type="button" data-index="6" data-room="3" style="left: 49%; top: 77%;" aria-label="第 7 個互動：＃井條有理的待辦，然後…？">7</button>
+                            <button class="recap-dot" type="button" data-index="7" data-room="3" style="left: 43%; top: 90%;" aria-label="第 8 個互動：＃書堆縫隙的心情">8</button>
+                            <button class="recap-dot" type="button" data-index="8" data-room="3" style="left: 55%; top: 90%;" aria-label="第 9 個互動：＃存放記憶的櫃子">9</button>
+                            <button class="recap-dot" type="button" data-index="9" data-room="4" style="left: 11.85%; top: 74%;" aria-label="第 10 個互動：＃debug 腦中焦慮">10</button>
+                            <button class="recap-dot" type="button" data-index="10" data-room="4" style="left: 6%; top: 89%;" aria-label="第 11 個互動：＃不可操控的家庭電腦中心">11</button>
+                            <button class="recap-dot" type="button" data-index="11" data-room="4" style="left: 17.7%; top: 89%;" aria-label="第 12 個互動：＃自我的數位心聲">12</button>
+                            <button class="recap-dot" type="button" data-index="12" data-room="5" style="left: 68.7%; top: 46%;" aria-label="第 13 個互動：＃迷惘之間">13</button>
+                            <button class="recap-dot" type="button" data-index="13" data-room="5" style="left: 71.4%; top: 17.5%;" aria-label="第 14 個互動：＃給新室友">14</button>
+                            <button class="recap-dot" type="button" data-index="14" data-room="5" style="left: 91.3%; top: 12%;" aria-label="第 15 個互動：＃門後迷霧">15</button>
+                            <button class="recap-dot" type="button" data-index="15" data-room="5" style="left: 93.4%; top: 54%;" aria-label="第 16 個互動：＃惘前，前往">16</button>
+                        </div>
+                        <p class="recap-map-hint">點擊平面圖上的數字，可以直接跳到對應互動</p>
+                    </div>
+
+                    <!-- 右邊：依房間分組，一個一個互動往下排，照片放在說明文字下面 -->
+                    <div class="recap-list">
+                        <section class="recap-group" data-room="1">
+                            <h2 class="recap-group-title">林逸安的房間</h2>
+                            <article class="recap-item" data-index="0" data-room="1">
+                                <h3>＃迷人眼的科幻世界</h3>
+                                <p>逸安的小茶几上擺滿科幻電影海報，每張都貼著他手寫的觀後心得便條，記下他對作品的想法，以及這些故事如何影響他的生活與寫作。桌面和地毯上散落著幾本《科學人》雜誌，是他為了寫作做田野調查、一頭栽進科學領域的痕跡，也看得出他對這類作品始終抱著好奇。</p>
+                                <!-- 直式照片：加上 recap-photo-narrow 縮窄，避免整張太高 -->
+                                <img class="recap-photo recap-photo-narrow" src="assets/recap-1.jpg" alt="逸安房間的電影海報茶几區，擺著科幻電影海報與科學人雜誌">
+                            </article>
+                            <article class="recap-item" data-index="1" data-room="1">
+                                <h3>＃窺探部落格的小天地</h3>
+                                <p>參與者來到逸安的部落格首頁，自由瀏覽各個創作區域。這時右下角的橙色小精靈「馬文二世」會跳出來，可以自己摸索，也能點它拿提示，一步步拼湊出逸安真正的迷惘：日誌裡寫著他對寫作、父母期待與 AI 創作世代的掙扎；自我介紹中被螢光筆標起的《銀河便車指南》，埋下尋找實體書的伏筆；影評則一路引向這部作品的心得文。看完這些，原創小說的結局才會解鎖，而不論選擇哪個結局，最後都會通往逸安的部落格後台。</p>
+                                <!-- 部落格首頁截圖，套進 3:2 框；偏右顯示（90%），保留右下角的馬文二世對話框 -->
+                                <img class="recap-photo" style="object-position: 90% center;" src="assets/recap-2.png" alt="逸安的部落格首頁截圖，右下角的橙色小精靈「馬文二世」跳出對話框">
+
+                            </article>
+                            <article class="recap-item" data-index="2" data-room="1">
+                                <h3>＃Don't Panic！真相藏在初心中</h3>
+                                <p>打開部落格後台的備忘錄，畫面跳出一片藍色水波紋。參與者要依照提示，在房間裡找出實體的《銀河便車指南》，再按下鍵盤上的「B」鍵，就能聽見逸安留給「新室友」的語音獨白。網頁裡還藏著幾篇散文小彩蛋，補上逸安作為寫作者的另一面。</p>
+                                <!-- 逸安書桌照，原圖就是 3:2，剛好填滿框 -->
+                                <img class="recap-photo" src="assets/recap-3.jpg" alt="逸安的書桌，檯燈照著筆電、獎狀與滿桌的稿紙">
+
+                            </article>
+                        </section>
+                        <section class="recap-group" data-room="2">
+                            <h2 class="recap-group-title">許沐微的房間</h2>
+                            <article class="recap-item" data-index="3" data-room="2">
+                                <h3>＃牆上的回憶</h3>
+                                <p>牆上的每張照片下方都貼著一張便條紙，寫著拍攝日期與沐微當時的心情。參與者一張張翻開照片、讀著紙條，慢慢走進沐微的過去。最後一個位置卻沒有照片，只剩一張紙條寫著她想去滑一下社群媒體，引導參與者走向下一個互動。</p>
+                                <img class="recap-photo" src="assets/recap-4.jpg" alt="沐微房間牆上貼滿風景照片，每張旁邊都有寫著心情的便條紙">
+                            </article>
+                            <article class="recap-item" data-index="4" data-room="2">
+                                <h3>＃夜晚的社群焦慮</h3>
+                                <p>沐微很在意大學同學怎麼看她，總擔心自己又被排除在外，於是焦慮地滑著限時動態，想知道大家今天是不是又一起出去玩、卻沒有約她。限動裡也夾雜著她追蹤的攝影帳號，沐微喜歡拍自然風景，但被系上和課業的事追著跑，早已沒空拿起相機，只剩下不停地滑。</p>
+                                <!-- 直式照片：加上 recap-photo-narrow 縮窄，避免整張太高 -->
+                                <img class="recap-photo recap-photo-narrow" src="assets/recap-5.jpg" alt="沐微的床，床上的小桌子立著一台平板">
+                            </article>
+                            <article class="recap-item" data-index="5" data-room="2">
+                                <h3>＃那個在心底的原因，還記得嗎？</h3>
+                                <p>參與者要在桌上和地板上找出六張撕碎的紙，拼回一張完整的紙條，上面是沐微試著釐清「自己到底是誰」的字句：明明努力交朋友，卻仍覺得自己是局外人，甚至懷疑是不是自己哪裡有問題。順著紙條的提示，能在床底下找到她的高中回憶盒，裡面有高中朋友們寫給她的鼓勵信，以及一張輔導學習單，藏著她想用原本樣子生活的渴望。盒中的相機貼著沐微走過迷惘後的體悟，參與者也可以拿起它，拍下屬於自己的照片，象徵不再害怕他人的眼光、勇敢走出去。</p>
+                                <img class="recap-photo" src="assets/recap-6.jpg" alt="沐微的高中回憶盒，裡面有朋友的信件和一張寫著「現在就拍一張吧！」的紙條">
+                            </article>
+                        </section>
+                        <section class="recap-group" data-room="3">
+                            <h2 class="recap-group-title">王思予的房間</h2>
+                            <article class="recap-item" data-index="6" data-room="3">
+                                <h3>＃井條有理的待辦，然後…？</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-7.jpg" alt="＃井條有理的待辦，然後…？的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                            <article class="recap-item" data-index="7" data-room="3">
+                                <h3>＃書堆縫隙的心情</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-8.jpg" alt="＃書堆縫隙的心情的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                            <article class="recap-item" data-index="8" data-room="3">
+                                <h3>＃存放記憶的櫃子</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-9.jpg" alt="＃存放記憶的櫃子的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                        </section>
+                        <section class="recap-group" data-room="4">
+                            <h2 class="recap-group-title">陳宇廷的房間</h2>
+                            <article class="recap-item" data-index="9" data-room="4">
+                                <h3>＃debug 腦中焦慮</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-10.jpg" alt="＃debug 腦中焦慮的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                            <article class="recap-item" data-index="10" data-room="4">
+                                <h3>＃不可操控的家庭電腦中心</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-11.jpg" alt="＃不可操控的家庭電腦中心的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                            <article class="recap-item" data-index="11" data-room="4">
+                                <h3>＃自我的數位心聲</h3>
+                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
+                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-12.jpg" alt="＃自我的數位心聲的現場照片"> -->
+                                <div class="recap-photo recap-placeholder">照片待補</div>
+                            </article>
+                        </section>
+                            <section class="recap-group" data-room="5">
+                                <h2 class="recap-group-title">自我空間</h2>
+                                <article class="recap-item" data-index="12" data-room="5">
+                                    <h3>＃迷惘之間</h3>
+                                    <p class="recap-item-sub">受訪者故事轉譯</p>
+                                    <p>在入口和走廊出口，用釣魚線垂掛 26 位受訪者的轉譯故事卡片，像一片片思緒漂浮在眼前。停下來讀讀別人的迷惘，會發現原來自己並不孤單。</p>
+                                    <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-13.jpg" alt="＃迷惘之間的現場照片"> -->
+                                    <div class="recap-photo recap-placeholder">照片待補</div>
+                                </article>
+                                <article class="recap-item" data-index="13" data-room="5">
+                                    <h3>＃給新室友</h3>
+                                    <p class="recap-item-sub">角色媒材創作區</p>
+                                    <p>展板上是四位租客離開公寓後的近況，還有他們留給新室友的鼓勵。一旁的創作桌擺滿色鉛筆、蠟筆、紙膠帶和便條紙，可以窩進懶骨頭，把剛才在房間裡的感受寫下來、畫出來。</p>
+                                    <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-14.jpg" alt="＃給新室友的現場照片"> -->
+                                    <div class="recap-photo recap-placeholder">照片待補</div>
+                                </article>
+                                <article class="recap-item" data-index="14" data-room="5">
+                                    <h3>＃門後迷霧</h3>
+                                    <p class="recap-item-sub">看見迷惘時的傾訴對象</p>
+                                    <p>鎖在私人小帳、深夜和 AI 對話、對親友報喜不報憂……我們把迷惘時築起的心理防線具象化，讓你停下來看看自己平常是怎麼消化情緒的。</p>
+                                    <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-15.jpg" alt="＃門後迷霧的現場照片"> -->
+                                    <div class="recap-photo recap-placeholder">照片待補</div>
+                                </article>
+                                <article class="recap-item" data-index="15" data-room="5">
+                                    <h3>＃惘前，前往</h3>
+                                    <p class="recap-item-sub">選擇迷惘物件，踏出若失公寓</p>
+                                    <p>順著毛線打開迷惘紙箱，從發光毛線球、纏著毛線的編織相框、織蛛筆筒三個物件裡，挑一個最貼近此刻心情的放上書桌。按下金色標示，跟著管理員織蛛的燈光，帶著面對迷惘的勇氣走回現實世界。</p>
+                                    <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-16.jpg" alt="＃惘前，前往的現場照片"> -->
+                                    <div class="recap-photo recap-placeholder">照片待補</div>
+                                </article>
+                            </section>
+                    </div>
+                </div>
+                <!-- 手機和平板才會出現的左側房間選單：平常只顯示五個圓點，點一下展開房間名稱，再點名稱跳到那個房間 -->
+                <nav class="recap-rail" aria-label="展覽回顧房間選單">
+                    <button class="recap-rail-item" type="button" data-room="1"><span class="recap-rail-dot"></span><span class="recap-rail-name">林逸安</span></button>
+                    <button class="recap-rail-item" type="button" data-room="2"><span class="recap-rail-dot"></span><span class="recap-rail-name">許沐微</span></button>
+                    <button class="recap-rail-item" type="button" data-room="3"><span class="recap-rail-dot"></span><span class="recap-rail-name">王思予</span></button>
+                    <button class="recap-rail-item" type="button" data-room="4"><span class="recap-rail-dot"></span><span class="recap-rail-name">陳宇廷</span></button>
+                    <button class="recap-rail-item" type="button" data-room="5"><span class="recap-rail-dot"></span><span class="recap-rail-name">自我空間</span></button>
+                </nav>
+            </div>
+            <!-- ===== 展覽回顧結束 ===== -->
+
+            <!-- 原本的報名表單：加上 hidden 先藏起來，程式碼保留 -->
+            <div class="reservation-card locked" id="reservation" hidden>
 
                 <!-- 報名已開放：鎖住表單的遮罩先註解起來。
                      之後要再鎖住表單：把下面這段的註解符號拿掉，並在 <form> 最後加回 inert -->

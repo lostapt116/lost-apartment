@@ -699,6 +699,581 @@ html {
     padding-top: 50px;
 }
 
+/* ===== 展覽回顧 ===== */
+/* 原本的報名表單藏起來時，確保真的不顯示 */
+.reservation-card[hidden] {
+    display: none;
+}
+
+.recap {
+    max-width: 1240px;
+    margin: 0 auto 200px;
+    padding: 0 40px;
+    --glass-line: rgba(255, 255, 255, 0.4);     /* 跟「我要募資」右欄一樣的半透明白框線 */
+    --glass-fill: rgba(255, 255, 255, 0.04);    /* 跟「我要募資」右欄一樣，幾乎透明的白底 */
+}
+
+/* 上方的感謝文字 */
+.recap-thanks {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.recap-thanks h1 {
+    font-family: "Chiron GoRound TC";
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.recap-thanks p {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* 左右兩欄：左邊平面圖（比較寬，因為展場是橫長形）、右邊互動清單 */
+.recap-showcase {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    align-items: start;         /* 一定要 start，左欄才不會被拉長，sticky 才黏得住 */
+}
+
+/* 左欄：平面圖。捲動時黏在導覽列下方，像參考網站一樣固定不動 */
+.recap-map {
+    position: sticky;
+    top: calc(130 * var(--d) + 32px);          /* 導覽列高度 + 一點空隙 */
+    padding: 24px;
+    border: 1px solid var(--glass-line);
+    border-radius: 20px;
+    background-color: var(--glass-fill);
+    color: white;
+}
+
+/* 平面圖的範圍：展場是橫長形，所以用 2.4 : 1；房間和圓點都用百分比定位在這個框裡 */
+.recap-map-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.4 / 1;
+    margin-bottom: 26px;            /* 下面留位置給「入口」「出口」 */
+    --gap: 3px;                     /* 每一塊之間留的縫 */
+}
+
+/* 房間和公共區域：依 HTML 裡的 --x --y --w --h 擺到對的位置 */
+.recap-room-box,
+.recap-area {
+    position: absolute;
+    left: calc(var(--x) * 1% + var(--gap));
+    top: calc(var(--y) * 1% + var(--gap));
+    width: calc(var(--w) * 1% - var(--gap) * 2);
+    height: calc(var(--h) * 1% - var(--gap) * 2);
+}
+
+/* 真的平面圖放進來時用這個 */
+.recap-map-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* 四個房間：平常淡淡的，捲到哪個房間的互動，那間就亮起來、其他變暗 */
+.recap-room-box {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background-color: var(--glass-fill);
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    opacity: 0.3;
+    transition: opacity 0.4s ease, background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* 亮起的房間：框線和底色都更明顯 */
+.recap-map-inner[data-active-room="1"] .recap-room-box[data-room="1"],
+.recap-map-inner[data-active-room="2"] .recap-room-box[data-room="2"],
+.recap-map-inner[data-active-room="3"] .recap-room-box[data-room="3"],
+.recap-map-inner[data-active-room="4"] .recap-room-box[data-room="4"] {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.7);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 客廳、走道、自我空間：公共區域，用虛線框、沒有底色，跟房間區分開來，也不會亮起或變暗 */
+.recap-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;           /* 不擋到圓點的點擊 */
+}
+
+/* 客廳的字直排，比較塞得下 */
+.recap-area-living span {
+    writing-mode: vertical-rl;
+    letter-spacing: 0.3em;
+}
+
+/* 走道：只放一個箭頭，表示從這裡走到自我空間 */
+.recap-area-hall {
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+/* 自我空間是 L 形：外框交給裡面的 SVG 畫，字放在上半部 */
+.recap-area-self {
+    border: 0;
+    align-items: flex-start;
+    padding-top: 9%;
+}
+
+.recap-area-self svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.recap-area-self polygon {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.3);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;   /* 圖被拉寬拉高時，線的粗細不變 */
+}
+
+.recap-area-self span {
+    position: relative;
+}
+
+/* 捲到自我空間的互動時，自我空間也跟房間一樣亮起來：框線變實線、加一點底色 */
+.recap-area-self polygon {
+    transition: stroke 0.4s ease, fill 0.4s ease;
+}
+
+.recap-area-self span {
+    transition: color 0.4s ease;
+}
+
+.recap-map-inner[data-active-room="5"] .recap-area-self polygon {
+    stroke: rgba(255, 255, 255, 0.7);
+    stroke-dasharray: none;
+    fill: rgba(255, 255, 255, 0.1);
+}
+
+.recap-map-inner[data-active-room="5"] .recap-area-self span {
+    color: white;
+}
+
+/* 入口、出口：小字放在平面圖下緣 */
+.recap-door {
+    position: absolute;
+    top: calc(100% + 6px);
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* 每位租客的顏色，跟租客卡片的資料夾顏色一致（圓點和光暈都用這個色） */
+.recap-dot[data-room="1"] { --room-color: rgb(88, 157, 116); }   /* 林逸安：綠 */
+.recap-dot[data-room="2"] { --room-color: rgb(200, 70, 88); }    /* 許沐微：紅 */
+.recap-dot[data-room="3"] { --room-color: rgb(255, 166, 52); }   /* 王思予：橘 */
+.recap-dot[data-room="4"] { --room-color: rgb(0, 134, 182); }    /* 陳宇廷：藍 */
+.recap-dot[data-room="5"] { --room-color: #A8A8F8; }             /* 自我空間：蜘蛛 logo 毛線球的紫 */
+
+/* 平面圖上的圓點：該租客的顏色，外面一圈半透明光暈（參考網站的藍色圓點） */
+.recap-dot {
+    position: absolute;
+    transform: translate(-50%, -50%);       /* 讓圓點的中心對準 left / top 的位置 */
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--room-color);
+    color: white;
+    font-family: "Chiron GoRound TC";
+    font-size: 0.6875rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--room-color) 30%, transparent);
+    opacity: 0.25;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* 同一間房間的其他圓點：半亮，看得出這間有哪幾個互動 */
+.recap-map-inner[data-active-room="1"] .recap-dot[data-room="1"],
+.recap-map-inner[data-active-room="2"] .recap-dot[data-room="2"],
+.recap-map-inner[data-active-room="3"] .recap-dot[data-room="3"],
+.recap-map-inner[data-active-room="4"] .recap-dot[data-room="4"],
+.recap-map-inner[data-active-room="5"] .recap-dot[data-room="5"] {
+    opacity: 0.6;
+}
+
+.recap-dot:hover {
+    opacity: 0.9;
+}
+
+/* 目前看到的那個互動：圓點全亮、放大，光暈一圈圈擴散 */
+.recap-map-inner .recap-dot.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+    animation: recap-pulse 1.6s ease-out infinite;
+    z-index: 2;
+}
+
+@keyframes recap-pulse {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--room-color) 65%, transparent); }
+    100% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--room-color) 0%, transparent); }
+}
+
+.recap-map-hint {
+    margin-top: 16px;
+    font-size: 0.8125rem;
+    text-align: center;
+    opacity: 0.6;
+}
+
+/* 右欄：依房間分組的互動清單 */
+.recap-group {
+    margin-bottom: 72px;
+}
+
+.recap-group:last-child {
+    margin-bottom: 0;
+}
+
+/* 房間名稱：大字 + 右邊一條細線（參考網站「402 U ＋———」的樣子） */
+.recap-group-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: "Chiron GoRound TC";
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 28px;
+}
+
+.recap-group-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--glass-line);
+}
+
+/* 每一個互動：上緣是一條兩端往下彎的弧線（參考網站的樣子） */
+.recap-item {
+    position: relative;
+    padding-top: 26px;
+    margin-bottom: 48px;
+    transition: opacity 0.4s ease;
+    opacity: 0.45;                  /* 還沒捲到的互動淡一點，焦點放在正在看的那一個 */
+}
+
+.recap-item.active {
+    opacity: 1;
+}
+
+.recap-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    border: 1px solid var(--glass-line);
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+}
+
+.recap-item h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* 標題下的副標（例如「受訪者故事轉譯」），淡一點、置中 */
+.recap-item p.recap-item-sub {
+    margin-top: -6px;
+    margin-bottom: 12px;
+    text-align: center;
+    font-size: 0.875rem;
+    opacity: 0.7;
+}
+
+.recap-item p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* 互動照片：縮小到欄寬的 85%、3:2 橫式，讓說明文字有更多空間 */
+.recap-photo {
+    display: block;
+    width: 85%;
+    aspect-ratio: 3 / 2;
+    margin: 0 auto;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* 真的照片（img）：先用原圖比例顯示，不裁切；佔位框仍維持 3:2 */
+img.recap-photo {
+    aspect-ratio: auto;
+    height: auto;
+}
+
+/* 直式照片用：寬度縮小，高度跟著等比例變矮 */
+img.recap-photo.recap-photo-narrow {
+    width: 60%;
+}
+
+/* 照片還沒拿到時的佔位框，也用半透明的樣子 */
+.recap-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--glass-line);
+    background-color: var(--glass-fill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* 使用者在系統設定裡選了「減少動態效果」時，不要擴散的動畫 */
+@media (prefers-reduced-motion: reduce) {
+    .recap-map-inner .recap-dot.active {
+        animation: none;
+    }
+}
+
+/* 平板尺寸（1250px 以下）：左右留 50px，跟「我們的資料」等其他段落一樣 */
+@media screen and (max-width: 1250px) {
+    .recap {
+        padding: 0 50px;
+    }
+}
+
+/* ----- 左側房間選單（手機和平板才顯示） ----- */
+.recap-rail {
+    display: none;
+}
+
+@media screen and (max-width: 1250px) {
+    /* 放在螢幕左下角：五個圓點直排，不擋到中間的閱讀 */
+    .recap-rail {
+        position: fixed;
+        left: 12px;
+        bottom: calc(16px + env(safe-area-inset-bottom));   /* iPhone 底部有橫條時，往上避開 */
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        padding: 6px 0;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 999px;
+        background-color: rgba(30, 30, 36, 0.75);   /* 跟玻璃導覽列一樣：半透明深色 + 模糊 */
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        /* 不在展覽回顧段落時藏起來（往左滑出去 + 透明） */
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, border-radius 0.3s ease;
+    }
+
+    /* 捲到展覽回顧段落時才出現（script.js 加上 .show） */
+    .recap-rail.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    /* 展開時：往右長出房間名稱，圓角變小一點，像一張小卡片 */
+    .recap-rail.open {
+        border-radius: 14px;
+    }
+
+    /* 每一個房間按鈕：收起時只看得到圓點，按鈕本身夠高（34px）比較好點 */
+    .recap-rail-item {
+        display: flex;
+        align-items: center;
+        height: 34px;
+        padding: 0 5px;
+        border: 0;
+        background: none;
+        color: white;
+        font-family: inherit;
+        cursor: pointer;
+    }
+
+    /* 圓點：用每個房間的顏色 */
+    .recap-rail-item[data-room="1"] { --room-color: rgb(88, 157, 116); }
+    .recap-rail-item[data-room="2"] { --room-color: rgb(200, 70, 88); }
+    .recap-rail-item[data-room="3"] { --room-color: rgb(255, 166, 52); }
+    .recap-rail-item[data-room="4"] { --room-color: rgb(0, 134, 182); }
+    .recap-rail-item[data-room="5"] { --room-color: #A8A8F8; }
+
+    .recap-rail-dot {
+        flex: none;
+        width: 8px;
+        height: 8px;
+        margin: 0 2px;
+        border-radius: 50%;
+        background-color: var(--room-color);
+        opacity: 0.5;
+        transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 目前所在的房間：圓點全亮、放大、外面一圈光暈 */
+    .recap-rail-item.active .recap-rail-dot {
+        opacity: 1;
+        transform: scale(1.5);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--room-color) 35%, transparent);
+    }
+
+    /* 房間名稱：收起時寬度 0 藏起來，展開時才出現 */
+    .recap-rail-name {
+        max-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .recap-rail.open .recap-rail-name {
+        max-width: 6em;
+        opacity: 1;
+        padding: 0 8px;               /* 跟圓點之間留一點距離 */
+    }
+
+    .recap-rail.open .recap-rail-item.active .recap-rail-name {
+        font-weight: 700;
+    }
+}
+
+/* 每間房間標題下的小平面圖（script.js 複製大平面圖產生），電腦版先藏起來 */
+.recap-group-map {
+    display: none;
+}
+
+/* 螢幕比較窄時（900px 以下）：參考網站手機版的做法
+   左邊那張大平面圖藏起來，改成每間房間的標題下面各放一張平面圖，只亮那一間 */
+@media screen and (max-width: 900px) {
+    .recap {
+        margin-bottom: 100px;
+    }
+
+    .recap-showcase {
+        display: block;
+    }
+
+    .recap-map {
+        display: none;
+    }
+
+    .recap-group-map {
+        display: block;
+        margin-bottom: 32px;
+    }
+
+    /* 手機螢幕窄，平面圖比例改成 1.7 : 1，房間才不會扁到塞不下圓點 */
+    .recap-group-map .recap-map-inner {
+        aspect-ratio: 1.7 / 1;
+        --gap: 2px;
+    }
+
+    /* 小平面圖裡，這間房間的圓點全部亮起（不閃），其他房間的淡淡的 */
+    .recap-group-map .recap-dot {
+        opacity: 0.2;
+    }
+
+    .recap-group-map[data-room="1"] .recap-dot[data-room="1"],
+    .recap-group-map[data-room="2"] .recap-dot[data-room="2"],
+    .recap-group-map[data-room="3"] .recap-dot[data-room="3"],
+    .recap-group-map[data-room="4"] .recap-dot[data-room="4"],
+    .recap-group-map[data-room="5"] .recap-dot[data-room="5"] {
+        opacity: 1;
+    }
+
+    /* 手機版不用「還沒捲到的變淡」，每一段都清楚顯示 */
+    .recap-item {
+        opacity: 1;
+    }
+}
+
+/* 手機版：字和留白縮小 */
+@media screen and (max-width: 768px) {
+    /* 手機版外層已經有左右 24px 的留白，這裡不用再加 */
+    .recap {
+        padding: 0;
+    }
+
+    .recap-thanks {
+        margin-bottom: 36px;
+    }
+
+    .recap-thanks h1 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+    }
+
+    .recap-thanks p {
+        font-size: 1rem;
+    }
+
+    .recap-room-box {
+        padding: 4px 6px;
+        font-size: 0.625rem;
+        border-radius: 6px;
+    }
+
+    .recap-area {
+        font-size: 0.625rem;
+        border-radius: 6px;
+    }
+
+    .recap-door {
+        font-size: 0.625rem;
+    }
+
+    .recap-dot {
+        width: 18px;
+        height: 18px;
+        font-size: 0.5625rem;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--room-color) 30%, transparent);
+    }
+
+    .recap-group {
+        margin-bottom: 48px;
+    }
+
+    .recap-group-title {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+    }
+
+    .recap-item h3 {
+        font-size: 1.0625rem;
+    }
+
+    .recap-item p {
+        font-size: 0.875rem;
+    }
+}
+/* ===== 展覽回顧結束 ===== */
+
 .reservation-card {
     max-width: 900px;
     margin: 0 auto;

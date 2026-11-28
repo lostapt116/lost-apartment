@@ -93,6 +93,126 @@ if (doorScene) {
     updateDoor();                                                     // 頁面載入時先算一次
 }
 
+// 展覽回顧：右邊捲到哪個互動，左邊平面圖就亮起那間房間和那個圓點（跟著捲動同步，不自動輪播）
+const recapShowcase = document.querySelector(".recap-showcase");
+if (recapShowcase) {
+    const mapInner = recapShowcase.querySelector(".recap-map-inner");
+    const items = [...recapShowcase.querySelectorAll(".recap-item")];
+    const dots = [...mapInner.querySelectorAll(".recap-dot")];
+    const header = document.querySelector("header");
+
+    // 捲到第 index 個互動：讓它的上緣停在導覽列下方
+    function scrollToRecap(index) {
+        const target = items[index];
+        const y = window.scrollY + target.getBoundingClientRect().top - header.offsetHeight - 24;
+        window.scrollTo({ top: y, behavior: "smooth" });
+    }
+
+    // 手機版用：把大平面圖複製一份，放到每間房間的標題下面，只亮那一間
+    // （這樣平面圖只要在 HTML 裡維護一份，換圖、調圓點位置都只要改一個地方）
+    recapShowcase.querySelectorAll(".recap-group").forEach((group) => {
+        const room = group.dataset.room;
+        const wrapper = document.createElement("div");
+        wrapper.className = "recap-group-map";
+        wrapper.dataset.room = room;
+        const copy = mapInner.cloneNode(true);
+        copy.dataset.activeRoom = room;                       // 固定亮這一間
+        copy.querySelectorAll(".recap-dot").forEach((dot) => {
+            dot.addEventListener("click", () => scrollToRecap(Number(dot.dataset.index)));
+        });
+        wrapper.appendChild(copy);
+        group.querySelector(".recap-group-title").after(wrapper);   // 放在房間標題正下方
+    });
+
+    // 亮起第 index 個互動：對應的圓點、房間、右邊那一段都變成 active（電腦版）
+    function setActiveRecap(index) {
+        mapInner.dataset.activeRoom = items[index].dataset.room;   // CSS 會依這個值，讓那間房間亮起、其他變暗
+        items.forEach((el, i) => el.classList.toggle("active", i === index));
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+            dot.setAttribute("aria-pressed", i === index);
+        });
+    }
+
+    // 左側房間選單：目前所在的房間亮起
+    // （看「房間標題」捲到哪，不看互動，因為手機版標題和第一個互動中間還隔著一張平面圖）
+    function updateRailActive(line) {
+        let room = groups[0].dataset.room;
+        groups.forEach((g) => {
+            if (g.getBoundingClientRect().top <= line) room = g.dataset.room;
+        });
+        railItems.forEach((btn) => {
+            const isActive = btn.dataset.room === room;
+            btn.classList.toggle("active", isActive);
+            btn.setAttribute("aria-current", isActive ? "true" : "false");
+        });
+    }
+
+    // ----- 左側房間選單（手機和平板）-----
+    const rail = document.querySelector(".recap-rail");
+    const railItems = rail ? [...rail.querySelectorAll(".recap-rail-item")] : [];
+    const recapList = recapShowcase.querySelector(".recap-list");
+    const groups = [...recapShowcase.querySelectorAll(".recap-group")];
+
+    // 捲到某個房間：讓房間標題停在導覽列下方
+    function scrollToRoom(room) {
+        const group = recapShowcase.querySelector(`.recap-group[data-room="${room}"]`);
+        const y = window.scrollY + group.getBoundingClientRect().top - header.offsetHeight - 16;
+        window.scrollTo({ top: y, behavior: "smooth" });
+    }
+
+    if (rail) {
+        railItems.forEach((btn) => {
+            btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (!rail.classList.contains("open")) {
+                    // 收起來的時候：第一下先展開，讓人看得到房間名稱
+                    rail.classList.add("open");
+                    return;
+                }
+                // 已經展開：跳到那個房間，然後收起來
+                scrollToRoom(btn.dataset.room);
+                rail.classList.remove("open");
+            });
+        });
+        // 點選單以外的地方：收起來
+        document.addEventListener("click", (e) => {
+            if (!rail.contains(e.target)) rail.classList.remove("open");
+        });
+    }
+
+    // 選單只在畫面中間落在展覽回顧的互動清單範圍內時出現
+    function updateRail() {
+        if (!rail) return;
+        const r = recapList.getBoundingClientRect();
+        const mid = window.innerHeight / 2;
+        const inside = r.top < mid && r.bottom > mid;
+        rail.classList.toggle("show", inside);
+        if (!inside) rail.classList.remove("open");
+    }
+
+    // 每次捲動時，找出上緣已經過了畫面 45% 高度的最後一個互動，就是目前在看的
+    function updateRecap() {
+        updateRail();
+        const line = window.innerHeight * 0.45;
+        let current = 0;
+        items.forEach((el, i) => {
+            if (el.getBoundingClientRect().top <= line) current = i;
+        });
+        setActiveRecap(current);
+        updateRailActive(line);
+    }
+
+    // 點大平面圖上的圓點：右邊捲到那個互動
+    dots.forEach((dot) => {
+        dot.addEventListener("click", () => scrollToRecap(Number(dot.dataset.index)));
+    });
+
+    window.addEventListener("scroll", updateRecap, { passive: true });
+    window.addEventListener("resize", updateRecap);
+    updateRecap();
+}
+
 // 首頁導覽列：捲到哪個段落，對應的按鈕就變色
 const aboutLostSection = document.getElementById("about-lost");
 const reservationSection = document.getElementById("reservation-section");
