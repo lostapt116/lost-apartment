@@ -841,7 +841,7 @@ html {
     overflow: visible;
 }
 
-.recap-area-self polygon {
+.recap-area-self path {
     fill: none;
     stroke: rgba(255, 255, 255, 0.3);
     stroke-width: 1;
@@ -855,7 +855,7 @@ html {
 }
 
 /* 捲到自我空間的互動時，自我空間也跟房間一樣亮起來：框線變實線、加一點底色 */
-.recap-area-self polygon {
+.recap-area-self path {
     transition: stroke 0.4s ease, fill 0.4s ease;
 }
 
@@ -863,7 +863,7 @@ html {
     transition: color 0.4s ease;
 }
 
-.recap-map-inner[data-active-room="5"] .recap-area-self polygon {
+.recap-map-inner[data-active-room="5"] .recap-area-self path {
     stroke: rgba(255, 255, 255, 0.7);
     stroke-dasharray: none;
     fill: rgba(255, 255, 255, 0.1);
@@ -1036,6 +1036,11 @@ img.recap-photo {
 /* 直式照片用：寬度縮小，高度跟著等比例變矮 */
 img.recap-photo.recap-photo-narrow {
     width: 60%;
+}
+
+/* 特別細長的直式照片（像手機直拍 9:16）：再窄一點，高度才跟其他直式照片差不多 */
+img.recap-photo.recap-photo-tall {
+    width: 45%;
 }
 
 /* 照片還沒拿到時的佔位框，也用半透明的樣子 */

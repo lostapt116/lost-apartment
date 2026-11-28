@@ -272,7 +272,7 @@
                             <div class="recap-room-box" data-room="3" style="--x: 36.8; --y: 55.6; --w: 24.5; --h: 44.4;"><span>王思予</span></div>
                             <!-- 自我空間是 L 形（左下角那塊不是展區），用 SVG 畫出 L 形的框線 -->
                             <div class="recap-area recap-area-self" data-room="5" style="--x: 61.3; --y: 0; --w: 38.7; --h: 100;">
-                                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,0 100,0 100,100 51.2,100 51.2,55.6 0,55.6"/></svg>
+                                <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 H100 V100 H51.2 V55.6 H0 Z"/></svg>
                                 <span>自我空間</span>
                             </div>
 
@@ -287,12 +287,12 @@
                             <button class="recap-dot" type="button" data-index="3" data-room="2" style="left: 49%; top: 15%;" aria-label="第 4 個互動：＃牆上的回憶">4</button>
                             <button class="recap-dot" type="button" data-index="4" data-room="2" style="left: 57%; top: 15%;" aria-label="第 5 個互動：＃夜晚的社群焦慮">5</button>
                             <button class="recap-dot" type="button" data-index="5" data-room="2" style="left: 55%; top: 26%;" aria-label="第 6 個互動：＃那個在心底的原因，還記得嗎？">6</button>
-                            <button class="recap-dot" type="button" data-index="6" data-room="3" style="left: 49%; top: 77%;" aria-label="第 7 個互動：＃井條有理的待辦，然後…？">7</button>
-                            <button class="recap-dot" type="button" data-index="7" data-room="3" style="left: 43%; top: 90%;" aria-label="第 8 個互動：＃書堆縫隙的心情">8</button>
-                            <button class="recap-dot" type="button" data-index="8" data-room="3" style="left: 55%; top: 90%;" aria-label="第 9 個互動：＃存放記憶的櫃子">9</button>
-                            <button class="recap-dot" type="button" data-index="9" data-room="4" style="left: 11.85%; top: 74%;" aria-label="第 10 個互動：＃debug 腦中焦慮">10</button>
-                            <button class="recap-dot" type="button" data-index="10" data-room="4" style="left: 6%; top: 89%;" aria-label="第 11 個互動：＃不可操控的家庭電腦中心">11</button>
-                            <button class="recap-dot" type="button" data-index="11" data-room="4" style="left: 17.7%; top: 89%;" aria-label="第 12 個互動：＃自我的數位心聲">12</button>
+                            <button class="recap-dot" type="button" data-index="6" data-room="3" style="left: 49%; top: 91%;" aria-label="第 7 個互動：＃井條有理的待辦，然後…？">7</button>
+                            <button class="recap-dot" type="button" data-index="7" data-room="3" style="left: 57%; top: 77.8%;" aria-label="第 8 個互動：＃書堆縫隙的心情">8</button>
+                            <button class="recap-dot" type="button" data-index="8" data-room="3" style="left: 45.3%; top: 72%;" aria-label="第 9 個互動：＃存放記憶的櫃子">9</button>
+                            <button class="recap-dot" type="button" data-index="9" data-room="4" style="left: 6%; top: 89%;" aria-label="第 10 個互動：＃debug 腦中焦慮">10</button>
+                            <button class="recap-dot" type="button" data-index="10" data-room="4" style="left: 16%; top: 89%;" aria-label="第 11 個互動：＃不可操控的家庭電腦中心">11</button>
+                            <button class="recap-dot" type="button" data-index="11" data-room="4" style="left: 11%; top: 80%;" aria-label="第 12 個互動：＃自我的數位心聲">12</button>
                             <button class="recap-dot" type="button" data-index="12" data-room="5" style="left: 68.7%; top: 46%;" aria-label="第 13 個互動：＃迷惘之間">13</button>
                             <button class="recap-dot" type="button" data-index="13" data-room="5" style="left: 71.4%; top: 17.5%;" aria-label="第 14 個互動：＃給新室友">14</button>
                             <button class="recap-dot" type="button" data-index="14" data-room="5" style="left: 91.3%; top: 12%;" aria-label="第 15 個互動：＃門後迷霧">15</button>
@@ -349,42 +349,38 @@
                             <h2 class="recap-group-title">王思予的房間</h2>
                             <article class="recap-item" data-index="6" data-room="3">
                                 <h3>＃井條有理的待辦，然後…？</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-7.jpg" alt="＃井條有理的待辦，然後…？的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>桌上攤著一本 A6 大小的大一日記本。剛升上大學的思予，還保有高中時按部就班列待辦清單的習慣，但隨著事情越來越多、心情起起伏伏，計畫漸漸跟不上，清單也停擺了。參與者要把寫著日期與思予心情的便利貼，一張張貼回日記上對應的日子，從中看見她在忙碌中逐漸不安的狀態。</p>
+                                <!-- 直式照片：加上 recap-photo-narrow 縮窄，避免整張太高 -->
+                                <img class="recap-photo recap-photo-narrow" src="assets/recap-7.jpg" alt="思予的書桌，桌上有大一日記本和寫著心情的便利貼">
                             </article>
                             <article class="recap-item" data-index="7" data-room="3">
                                 <h3>＃書堆縫隙的心情</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-8.jpg" alt="＃書堆縫隙的心情的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>一本《徬徨少年時》象徵著思予的掙扎，書中夾著一張寫著「躲起來，不要被時間找到」的書籤。書裡被撕下了四頁，上面畫滿重點、寫著思予的想法，被她揉成一團藏進小羊娃娃裡，把徬徨與不安，藏進那個能帶給她安定感的地方。</p>
+                                <img class="recap-photo" src="assets/recap-8.jpg" alt="思予的床邊放著《徬徨少年時》，旁邊是小羊等娃娃">
                             </article>
                             <article class="recap-item" data-index="8" data-room="3">
                                 <h3>＃存放記憶的櫃子</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-9.jpg" alt="＃存放記憶的櫃子的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>三層櫃子分別代表思予大一到大三的心境轉折。大一那層放著稍嫌稚嫩的衣服和短褲，還有一張幾乎全 A+ 的成績單，旁邊卻註記著她並不滿意；大二因為加入管顧社，掛滿了襯衫，擺著她以大學生競爭與壓力為題的數據分析報告和一篇日記；大三則是唯一亮著暖黃光的一層，放著可愛小物、團服、三篇日記，以及一位小學生寫給她的卡片。</p>
+                                <img class="recap-photo" src="assets/recap-9.jpg" alt="參與者蹲在思予的三層櫃子前，翻看櫃子裡的物品">
                             </article>
                         </section>
                         <section class="recap-group" data-room="4">
                             <h2 class="recap-group-title">陳宇廷的房間</h2>
                             <article class="recap-item" data-index="9" data-room="4">
                                 <h3>＃debug 腦中焦慮</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-10.jpg" alt="＃debug 腦中焦慮的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>書桌旁放著兩封信，參與者依照提示讀完後，要動手解開木盒裡糾纏成一團的傳輸線與耳機線。一條條理順的過程，也像是在幫宇廷梳理腦中打結的焦慮。</p>
+                                <!-- 特別細長的直式照片（9:16）：加上 recap-photo-tall 縮得更窄 -->
+                                <img class="recap-photo recap-photo-tall" src="assets/recap-10.jpg" alt="宇廷桌上的公仔展示櫃、妹妹留下的信，以及裝著滑鼠的木盒">
                             </article>
                             <article class="recap-item" data-index="10" data-room="4">
                                 <h3>＃不可操控的家庭電腦中心</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-11.jpg" alt="＃不可操控的家庭電腦中心的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>妹妹留下的觸控板藏著提示，參與者要在木盒中找到滑鼠，再回到電腦前，打開宇廷的內心世界，看見他心中那道高牆，以及一路背負的期待。</p>
+                                <img class="recap-photo recap-photo-tall" src="assets/recap-11.jpg" alt="宇廷的筆電螢幕顯示妹妹留下的解鎖提示，觸控板上貼著紙條">
                             </article>
                             <article class="recap-item" data-index="11" data-room="4">
                                 <h3>＃自我的數位心聲</h3>
-                                <p>說明文字待補，請提供這個互動的介紹。文字可以寫長一點，這一區會跟著內容自動變高。</p>
-                                <!-- 拿到照片後換成 <img class="recap-photo" src="assets/recap-12.jpg" alt="＃自我的數位心聲的現場照片"> -->
-                                <div class="recap-photo recap-placeholder">照片待補</div>
+                                <p>回到筆電前，參與者透過滑鼠與螢幕，親身體會宇廷「無法自由發聲」的處境。接著依照提示走到床邊，戴上耳機聆聽 MP3 裡的吉他聲與宇廷的獨白。最後，參與者協助宇廷把遊戲公司的 offer 確認信投進門口信箱，象徵他決定追尋所愛，拿回人生的主導權。</p>
+                                <img class="recap-photo recap-photo-tall" src="assets/recap-12.jpg" alt="宇廷桌上的遊戲公司 offer 確認信與信封">
                             </article>
                         </section>
                             <section class="recap-group" data-room="5">

@@ -124,6 +124,45 @@ if (recapShowcase) {
         group.querySelector(".recap-group-title").after(wrapper);   // 放在房間標題正下方
     });
 
+    // 自我空間的 L 形虛線框：依照實際大小（像素）重畫，讓轉角跟其他房間一樣是 10px 圓角
+    // （SVG 會被拉寬拉高，直接在 0~100 的座標畫圓角會變成橢圓，所以改用真實尺寸畫）
+    const SELF_RADIUS = 10;     // 圓角半徑，跟 .recap-room-box 的 border-radius 一樣
+    function drawSelfOutline(svg) {
+        const w = svg.clientWidth;
+        const h = svg.clientHeight;
+        if (!w || !h) return;                       // 隱藏中（例如手機版的大平面圖）就先不畫
+        const inset = 0.5;                          // 線往內縮半像素，跟其他房間的 1px 邊框對齊
+        const ax = w * 0.512;                       // L 形缺角的 x 位置（跟原本的 51.2% 一樣）
+        const ay = h * 0.556;                       // L 形缺角的 y 位置（跟原本的 55.6% 一樣）
+        // L 形的六個轉角，順時針排列
+        const pts = [
+            [inset, inset], [w - inset, inset], [w - inset, h - inset],
+            [ax, h - inset], [ax, ay], [inset, ay],
+        ];
+        let d = "";
+        pts.forEach((p, i) => {
+            const prev = pts[(i + pts.length - 1) % pts.length];
+            const next = pts[(i + 1) % pts.length];
+            // 從轉角往前、往後各退 r 的距離，當作圓弧的起點和終點
+            const len1 = Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+            const len2 = Math.hypot(next[0] - p[0], next[1] - p[1]);
+            const r = Math.min(SELF_RADIUS, len1 / 2, len2 / 2);
+            const start = [p[0] + (prev[0] - p[0]) / len1 * r, p[1] + (prev[1] - p[1]) / len1 * r];
+            const end = [p[0] + (next[0] - p[0]) / len2 * r, p[1] + (next[1] - p[1]) / len2 * r];
+            // 往右轉是外凸的角、往左轉是內凹的角（缺角那個），圓弧方向要相反
+            const cross = (p[0] - prev[0]) * (next[1] - p[1]) - (p[1] - prev[1]) * (next[0] - p[0]);
+            const sweep = cross > 0 ? 1 : 0;
+            d += (i === 0 ? "M" : "L") + start.join(",") + " A" + r + "," + r + " 0 0 " + sweep + " " + end.join(",") + " ";
+        });
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        svg.querySelector("path").setAttribute("d", d + "Z");
+    }
+    // 大平面圖和每間房間的小平面圖都要畫；尺寸改變（縮放視窗、從隱藏變顯示）時自動重畫
+    const selfObserver = new ResizeObserver((entries) => {
+        entries.forEach((entry) => drawSelfOutline(entry.target));
+    });
+    recapShowcase.querySelectorAll(".recap-area-self svg").forEach((svg) => selfObserver.observe(svg));
+
     // 亮起第 index 個互動：對應的圓點、房間、右邊那一段都變成 active（電腦版）
     function setActiveRecap(index) {
         mapInner.dataset.activeRoom = items[index].dataset.room;   // CSS 會依這個值，讓那間房間亮起、其他變暗
