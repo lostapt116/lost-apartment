@@ -1043,6 +1043,107 @@ img.recap-photo.recap-photo-tall {
     width: 45%;
 }
 
+/* ---- 互動照片輪播（一個互動有好幾張照片時用） ---- */
+/* 寬度跟其他直式照片一樣是 60%，照片統一用 3:4 */
+.recap-carousel {
+    position: relative;
+    width: 60%;
+    margin: 0 auto;
+}
+
+/* 照片橫向排成一列，可以左右滑；scroll-snap 讓每次滑動都剛好停在一張照片上 */
+.recap-carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    border-radius: 16px;
+    scrollbar-width: none;          /* 隱藏捲軸（Firefox） */
+}
+
+.recap-carousel-track::-webkit-scrollbar {
+    display: none;                  /* 隱藏捲軸（Chrome、Safari） */
+}
+
+.recap-carousel-track img {
+    display: block;
+    flex: 0 0 100%;                 /* 每張照片佔滿整個框 */
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+/* 左右箭頭：半透明圓形按鈕，放在照片左右兩側中間 */
+.recap-carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    background-color: rgba(30, 30, 36, 0.6);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.recap-carousel-btn:hover {
+    background-color: rgba(30, 30, 36, 0.85);
+}
+
+.recap-carousel-btn.prev {
+    left: 8px;
+}
+
+.recap-carousel-btn.next {
+    right: 8px;
+}
+
+.recap-carousel-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 已經是第一張／最後一張時，箭頭淡掉、不能點 */
+.recap-carousel-btn:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+/* 下方小圓點：目前在第幾張 */
+.recap-carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.recap-carousel-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.recap-carousel-dot.active {
+    background-color: white;
+    transform: scale(1.25);
+}
+
 /* 照片還沒拿到時的佔位框，也用半透明的樣子 */
 .recap-placeholder {
     display: flex;
@@ -1085,7 +1186,9 @@ img.recap-photo.recap-photo-tall {
         flex-direction: column;
         padding: 6px 0;
         border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: 999px;
+        /* 圓角用「寬度的一半」（24px 寬 → 12px），剛好是膠囊形
+           不用 999px：從 999 動畫到 14 時，前面九成的數字看起來都一樣，最後才突然跳，看起來會卡 */
+        border-radius: 12px;
         background-color: rgba(30, 30, 36, 0.75);   /* 跟玻璃導覽列一樣：半透明深色 + 模糊 */
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
@@ -1093,7 +1196,9 @@ img.recap-photo.recap-photo-tall {
         opacity: 0;
         visibility: hidden;
         transform: translateY(12px);
-        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, border-radius 0.3s ease;
+        /* 展開／收起的動畫統一用同一條緩動曲線，一開始快、結尾慢慢停下，比較滑順 */
+        --rail-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, border-radius 0.35s var(--rail-ease);
     }
 
     /* 捲到展覽回顧段落時才出現（script.js 加上 .show） */
@@ -1154,11 +1259,13 @@ img.recap-photo.recap-photo-tall {
         font-size: 0.8125rem;
         font-weight: 500;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        padding: 0;
+        /* 寬度和左右留白也一起做動畫，選單才會「慢慢長出來」而不是一下子跳開 */
+        transition: max-width 0.35s var(--rail-ease), padding 0.35s var(--rail-ease), opacity 0.25s ease;
     }
 
     .recap-rail.open .recap-rail-name {
-        max-width: 6em;
+        max-width: 4.5em;             /* 最長的名字（自我空間）4 個字剛好放得下；設太大動畫會前快後空等 */
         opacity: 1;
         padding: 0 8px;               /* 跟圓點之間留一點距離 */
     }
@@ -1278,6 +1385,144 @@ img.recap-photo.recap-photo-tall {
     }
 }
 /* ===== 展覽回顧結束 ===== */
+
+/* ===== 體驗結束：校內外展資訊 ===== */
+.ending {
+    max-width: 1040px;
+    margin: 0 auto 200px;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.ending-intro {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.8;
+    margin-bottom: 48px;
+}
+
+/* 展覽名稱：稍微放大、字距拉開，當作兩張卡片的總標題 */
+.ending-show {
+    font-family: "Chiron GoRound TC";
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+}
+
+/* 兩張卡片並排、一樣寬 */
+.ending-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+/* 卡片：跟展覽回顧的平面圖同一種半透明玻璃感 */
+/* 卡片內容靠左排，資訊比較多時比較好讀；用 flex 直排，讓地圖連結固定在最下面 */
+.ending-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.04);
+    text-align: left;
+}
+
+/* 卡片標題（校內展／校外展）：卡片裡最大的字 */
+.ending-card h2 {
+    font-family: "Chiron GoRound TC";
+    font-size: 1.5rem;              /* 跟展覽名稱《鏡行式》一樣大 */
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+/* 日期、時間：左邊淡色小標，右邊內容 */
+/* 用兩欄表格排：左欄小標、右欄內容，每一行上下對齊 */
+.ending-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 10px;
+    width: 100%;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.ending-info div {
+    display: contents;              /* 讓 dt、dd 直接當表格的格子 */
+}
+
+.ending-info dt {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.ending-info dd {
+    font-weight: 600;
+}
+
+/* 嵌入的 Google 地圖：圓角 + 細框，跟卡片風格一致 */
+.ending-map {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;           /* 扁一點，地圖不會太搶眼 */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    margin-top: auto;               /* 兩張卡片資訊行數不同時，地圖仍然對齊在同一高度往下排 */
+    /* 地圖左上角本身就有「在 Google 地圖中開啟」的連結，不另外加按鈕 */
+}
+
+/* 平板：左右留白跟其他段落一樣 */
+@media screen and (max-width: 1250px) {
+    .ending {
+        padding: 0 50px;
+    }
+}
+
+/* 手機：卡片上下疊，字縮小；外層已有左右留白，這裡不用再加 */
+@media screen and (max-width: 768px) {
+    .ending {
+        padding: 0;
+        margin-bottom: 100px;
+    }
+
+    .ending-intro {
+        font-size: 1rem;
+        margin-bottom: 36px;
+    }
+
+    .ending-intro br {
+        display: none;              /* 手機版不強制換行，讓文字自然排 */
+    }
+
+    .ending-show {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+    }
+
+    .ending-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .ending-card {
+        padding: 28px 20px;
+    }
+
+    .ending-card h2 {
+        font-size: 1.25rem;         /* 手機版也跟《鏡行式》一樣大 */
+        margin-bottom: 18px;
+    }
+
+    .ending-info {
+        font-size: 0.9375rem;
+        column-gap: 12px;
+        margin-bottom: 20px;
+    }
+}
+/* ===== 體驗結束結束 ===== */
 
 .reservation-card {
     max-width: 900px;

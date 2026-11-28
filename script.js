@@ -252,6 +252,54 @@ if (recapShowcase) {
     updateRecap();
 }
 
+// 展覽回顧的照片輪播：左右箭頭、下方小圓點、手指左右滑，三種方式都能切換照片
+// （不會自動播放，讓參與者自己決定要看哪張）
+document.querySelectorAll(".recap-carousel").forEach((carousel) => {
+    const track = carousel.querySelector(".recap-carousel-track");
+    const slides = [...track.querySelectorAll("img")];
+    const prevBtn = carousel.querySelector(".recap-carousel-btn.prev");
+    const nextBtn = carousel.querySelector(".recap-carousel-btn.next");
+    const dotsBox = carousel.querySelector(".recap-carousel-dots");
+
+    // 有幾張照片就產生幾個小圓點
+    const dots = slides.map((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "recap-carousel-dot";
+        dot.setAttribute("aria-label", `第 ${i + 1} 張照片`);
+        dot.addEventListener("click", () => goTo(i));
+        dotsBox.appendChild(dot);
+        return dot;
+    });
+
+    // 目前停在第幾張：用捲動距離除以一張照片的寬度
+    function currentIndex() {
+        return Math.round(track.scrollLeft / track.clientWidth);
+    }
+
+    // 捲到第 i 張
+    function goTo(i) {
+        const target = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+    }
+
+    // 更新小圓點和箭頭的狀態（第一張時左箭頭不能按、最後一張時右箭頭不能按）
+    function update() {
+        const index = currentIndex();
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === index);
+            dot.setAttribute("aria-current", i === index ? "true" : "false");
+        });
+        prevBtn.disabled = index === 0;
+        nextBtn.disabled = index === slides.length - 1;
+    }
+
+    prevBtn.addEventListener("click", () => goTo(currentIndex() - 1));
+    nextBtn.addEventListener("click", () => goTo(currentIndex() + 1));
+    track.addEventListener("scroll", update, { passive: true });   // 手指滑動時也會更新
+    update();
+});
+
 // 首頁導覽列：捲到哪個段落，對應的按鈕就變色
 const aboutLostSection = document.getElementById("about-lost");
 const reservationSection = document.getElementById("reservation-section");
