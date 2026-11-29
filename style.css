@@ -1073,6 +1073,12 @@ img.recap-photo.recap-photo-tall {
     scroll-snap-align: start;
 }
 
+/* 橫式照片放進直式輪播框時：完整顯示整張，上下留深色底，不裁切 */
+.recap-carousel-track img.recap-carousel-fit {
+    object-fit: contain;
+    background-color: rgba(0, 0, 0, 0.35);
+}
+
 /* 左右箭頭：半透明圓形按鈕，放在照片左右兩側中間 */
 .recap-carousel-btn {
     position: absolute;
@@ -1096,12 +1102,13 @@ img.recap-photo.recap-photo-tall {
     background-color: rgba(30, 30, 36, 0.85);
 }
 
+/* 箭頭放在照片外側：往外推「按鈕寬 34px + 間距 12px」 */
 .recap-carousel-btn.prev {
-    left: 8px;
+    left: -46px;
 }
 
 .recap-carousel-btn.next {
-    right: 8px;
+    right: -46px;
 }
 
 .recap-carousel-btn svg {
