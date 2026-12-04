@@ -1358,6 +1358,26 @@ img.recap-photo.recap-photo-tall {
     }
 }
 
+/* 平板直拿（769–900px）：小平面圖原本撐滿整欄、貼齊左右邊，顯得太寬
+   改成跟電腦版一樣的玻璃卡片外框，限制最大寬度並置中（比例沿用手機版的 1.7 : 1，圓點才不會壓到房間名字） */
+@media screen and (min-width: 769px) and (max-width: 900px) {
+    .recap-group-map {
+        max-width: 440px;              /* 不用太大：縮小後圓點相對看起來比較清楚 */
+        margin: 0 auto 36px;
+        padding: 20px 24px 4px;        /* 下方留少一點，因為平面圖本身已經有留給「入口／出口」的空間 */
+        border: 1px solid var(--glass-line);
+        border-radius: 20px;
+        background-color: var(--glass-fill);
+    }
+
+    /* 互動介紹也跟平面圖一樣寬（440px）並置中，上下對齊 */
+    .recap-item {
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
 /* 手機版：字和留白縮小 */
 @media screen and (max-width: 768px) {
     /* 手機版外層已經有左右 24px 的留白，這裡不用再加 */
