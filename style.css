@@ -1043,6 +1043,32 @@ img.recap-photo.recap-photo-tall {
     width: 45%;
 }
 
+/* 互動內文裡的外部連結：沿用文字顏色，加底線讓人看得出可以點 */
+.recap-item a.recap-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.recap-item a.recap-link:hover {
+    opacity: 0.7;
+}
+
+/* 可點擊的照片：外層連結佔滿一行，照片本身維持原本寬度；滑過時微微變亮、浮起 */
+.recap-photo-link {
+    display: block;
+}
+
+.recap-photo-link img.recap-photo {
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.recap-photo-link:hover img.recap-photo {
+    transform: translateY(-3px);
+    filter: brightness(1.08);
+}
+
 /* ---- 互動照片輪播（一個互動有好幾張照片時用） ---- */
 /* 寬度跟其他直式照片一樣是 60%，照片統一用 3:4 */
 .recap-carousel {

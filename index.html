@@ -328,9 +328,12 @@
                             </article>
                             <article class="recap-item" data-index="1" data-room="1">
                                 <h3>＃窺探部落格的小天地</h3>
-                                <p>參與者來到逸安的部落格首頁，自由瀏覽各個創作區域。這時右下角的橙色小精靈「馬文二世」會跳出來，可以自己摸索，也能點它拿提示，一步步拼湊出逸安真正的迷惘：日誌裡寫著他對寫作、父母期待與 AI 創作世代的掙扎；自我介紹中被螢光筆標起的《銀河便車指南》，埋下尋找實體書的伏筆；影評則一路引向這部作品的心得文。看完這些，原創小說的結局才會解鎖，而不論選擇哪個結局，最後都會通往逸安的部落格後台。</p>
+                                <p>參與者來到逸安的<a class="recap-link" href="https://hngxln35117.github.io/exhibition-interactive-linyian-blog/" target="_blank" rel="noopener">部落格</a>首頁，自由瀏覽各個創作區域。這時右下角的橙色小精靈「馬文二世」會跳出來，可以自己摸索，也能點它拿提示，一步步拼湊出逸安真正的迷惘：日誌裡寫著他對寫作、父母期待與 AI 創作世代的掙扎；自我介紹中被螢光筆標起的《銀河便車指南》，埋下尋找實體書的伏筆；影評則一路引向這部作品的心得文。看完這些，原創小說的結局才會解鎖，而不論選擇哪個結局，最後都會通往逸安的部落格後台。</p>
                                 <!-- 部落格首頁截圖，套進 3:2 框；偏右顯示（90%），保留右下角的馬文二世對話框 -->
-                                <img class="recap-photo" style="object-position: 90% center;" src="assets/recap-2.png" alt="逸安的部落格首頁截圖，右下角的橙色小精靈「馬文二世」跳出對話框">
+                                <!-- 照片也是連結：點了會在新分頁開啟逸安的部落格 -->
+                                <a class="recap-photo-link" href="https://hngxln35117.github.io/exhibition-interactive-linyian-blog/" target="_blank" rel="noopener" aria-label="開啟逸安的部落格（新分頁）">
+                                    <img class="recap-photo" src="assets/recap-2.png" alt="逸安的部落格首頁截圖，右下角的橙色小精靈「馬文二世」跳出對話框">
+                                </a>
 
                             </article>
                             <article class="recap-item" data-index="2" data-room="1">
@@ -350,9 +353,21 @@
                             </article>
                             <article class="recap-item" data-index="4" data-room="2">
                                 <h3>＃夜晚的社群焦慮</h3>
-                                <p>沐微很在意大學同學怎麼看她，總擔心自己又被排除在外，於是焦慮地滑著限時動態，想知道大家今天是不是又一起出去玩、卻沒有約她。限動裡也夾雜著她追蹤的攝影帳號，沐微喜歡拍自然風景，但被系上和課業的事追著跑，早已沒空拿起相機，只剩下不停地滑。</p>
-                                <!-- 直式照片：加上 recap-photo-narrow 縮窄，避免整張太高 -->
-                                <img class="recap-photo recap-photo-narrow" src="assets/recap-5.jpg" alt="沐微的床，床上的小桌子立著一台平板">
+                                <p>沐微很在意大學同學怎麼看她，總擔心自己又被排除在外，於是總是會在深夜焦慮地滑著<a class="recap-link" href="https://lostapt116.github.io/muway/" target="_blank" rel="noopener">平板中的限時動態</a>，想知道大家今天是不是又一起出去玩、卻沒有約她。限動裡也夾雜著她追蹤的攝影帳號，沐微喜歡拍自然風景，但被系上和課業的事追著跑，早已沒空拿起相機，只剩下不停地滑。</p>
+                                <!-- 照片輪播：床上的平板 → 平板鎖定畫面截圖 -->
+                                <div class="recap-carousel" aria-roledescription="carousel" aria-label="夜晚的社群焦慮的現場照片">
+                                    <div class="recap-carousel-track">
+                                        <img src="assets/recap-5.jpg" alt="沐微的床，床上的小桌子立著一台平板">
+                                        <img src="assets/recap-5-2.webp" alt="平板鎖定畫面，深夜 23:47 跳出 Lostagram 通知：你的朋友剛剛發佈了新的限時動態">
+                                    </div>
+                                    <button class="recap-carousel-btn prev" type="button" aria-label="上一張照片">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                                    </button>
+                                    <button class="recap-carousel-btn next" type="button" aria-label="下一張照片">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                                    </button>
+                                    <div class="recap-carousel-dots"></div>
+                                </div>
                             </article>
                             <article class="recap-item" data-index="5" data-room="2">
                                 <h3>＃那個在心底的原因，還記得嗎？</h3>
@@ -389,8 +404,23 @@
                             </article>
                             <article class="recap-item" data-index="10" data-room="4">
                                 <h3>＃不可操控的家庭電腦中心</h3>
-                                <p>妹妹留下的觸控板藏著提示，參與者要在木盒中找到滑鼠，再回到電腦前，打開宇廷的內心世界，看見他心中那道高牆，以及一路背負的期待。</p>
-                                <img class="recap-photo recap-photo-tall" src="assets/recap-11.jpg" alt="宇廷的筆電螢幕顯示妹妹留下的解鎖提示，觸控板上貼著紙條">
+                                <p>妹妹留下的觸控板藏著提示，參與者要在木盒中找到滑鼠，再回到<a class="recap-link" href="https://shelley56744.github.io/yuting-project/" target="_blank" rel="noopener">電腦</a>前，打開宇廷的內心世界，看見他心中<a class="recap-link" href="https://shelley56744.github.io/yuting-project/game/mist_echo.html" target="_blank" rel="noopener">那道高牆</a>，以及一路背負的期待。</p>
+                                <!-- 照片輪播：筆電現場照 → 妹妹的解鎖便條截圖 → 《霧裡的回聲》遊戲畫面
+                                     兩張比例都跟 3:4 框差很多（9:16 和接近正方形），加 recap-carousel-fit 完整顯示不裁切 -->
+                                <div class="recap-carousel" aria-roledescription="carousel" aria-label="不可操控的家庭電腦中心的現場照片">
+                                    <div class="recap-carousel-track">
+                                        <img class="recap-carousel-fit" src="assets/recap-11.jpg" alt="宇廷的筆電螢幕顯示妹妹留下的解鎖提示，觸控板上貼著紙條">
+                                        <img class="recap-carousel-fit" src="assets/recap-11-2.webp" alt="「宇廷的電腦」畫面上妹妹留下的便條，寫著解鎖的三個步驟，下方是「打開電腦」按鈕">
+                                        <img class="recap-carousel-fit" src="assets/recap-11-3.webp" alt="宇廷內心世界的遊戲《霧裡的回聲》開始畫面，月光下的城堡與揹著背包的角色">
+                                    </div>
+                                    <button class="recap-carousel-btn prev" type="button" aria-label="上一張照片">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                                    </button>
+                                    <button class="recap-carousel-btn next" type="button" aria-label="下一張照片">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                                    </button>
+                                    <div class="recap-carousel-dots"></div>
+                                </div>
                             </article>
                             <article class="recap-item" data-index="11" data-room="4">
                                 <h3>＃自我的數位心聲</h3>
